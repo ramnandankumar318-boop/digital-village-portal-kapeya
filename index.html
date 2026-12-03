@@ -4,105 +4,154 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Digital Village Portal – Kapeya</title>
+  <meta name="theme-color" content="#102b46">
+  <meta name="description" content="Digital Village Portal Kapeya - गाँव की खबरें, सरकारी योजनाएँ, शिक्षा और रोजगार।">
+  <title>Digital Village Portal | Kapeya</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<header>
-  <h1>Digital Village Portal</h1>
-  <p>कपैया गाँव | पंचायत मकदुमपुर | प्रखंड टिकारी | जिला गया, बिहार</p>
+<header class="site-header">
+  <div class="brand">
+    <div class="brand-logo">क</div>
+    <div>
+      <h1>Digital Village Portal</h1>
+      <p>हमारा गाँव, हमारी पहचान</p>
+    </div>
+  </div>
+  <nav>
+    <a href="#home">होम</a>
+    <a href="#news">खबरें</a>
+    <a href="#notices">नोटिस</a>
+    <a href="#schemes">योजनाएँ</a>
+    <a href="#services">सेवाएँ</a>
+  </nav>
 </header>
 
 <main>
-  <section class="hero">
-    <h2>हमारे गाँव का डिजिटल पोर्टल</h2>
-    <p>गाँव की जानकारी, सरकारी योजनाएँ, शिक्षा, रोजगार और सूचनाएँ एक जगह।</p>
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <span class="eyebrow">WELCOME TO DIGITAL KAPEYA</span>
+      <h2>डिजिटल कपैया में आपका स्वागत है</h2>
+      <p>गाँव की खबरें, सरकारी योजनाएँ, शिक्षा, रोजगार और जरूरी सूचनाएँ — अब एक ही जगह।</p>
+      <div class="hero-actions">
+        <a class="primary-btn" href="#services">गाँव की सेवाएँ देखें</a>
+        <a class="secondary-btn" href="#news">ताजा खबरें पढ़ें</a>
+      </div>
+    </div>
+    <div class="hero-symbol">🏡</div>
   </section>
 
-  <section class="grid">
-    <article>
-      <h3>सरकारी योजनाएँ</h3>
-      <p>सरकारी योजनाओं की जानकारी और आधिकारिक लिंक।</p>
-      <a href="https://www.myscheme.gov.in/" target="_blank" rel="noopener">MyScheme देखें</a>
-    </article>
-    <article>
-      <h3>शिक्षा एवं BCA</h3>
-      <p>विद्यार्थियों के लिए अध्ययन और डिजिटल संसाधन।</p>
-      <a href="https://www.swayam.gov.in/" target="_blank" rel="noopener">मुफ्त कोर्स देखें</a>
-    </article>
-    <article>
-      <h3>रोजगार</h3>
-      <p>सरकारी और निजी रोजगार संबंधी उपयोगी लिंक।</p>
-      <a href="https://www.ncs.gov.in/" target="_blank" rel="noopener">National Career Service</a>
-    </article>
+  <section class="location-strip">
+    <span>📍 कपैया गाँव</span>
+    <span>पंचायत मकदुमपुर</span>
+    <span>प्रखंड टिकारी</span>
+    <span>जिला गया, बिहार</span>
   </section>
 
-  <section>
-    <h2>गाँव की ताजा खबरें</h2>
-    <div id="public-news">खबरें लोड हो रही हैं...</div>
-  </section>
+  <section class="section" id="services">
+    <div class="section-heading">
+      <span>OUR SERVICES</span>
+      <h2>डिजिटल गाँव की प्रमुख सेवाएँ</h2>
+      <p>जरूरी जानकारी और सेवाएँ आसानी से प्राप्त करें।</p>
+    </div>
 
-  <section>
-    <h2>गाँव की सूचनाएँ एवं नोटिस</h2>
-    <div id="public-notices">सूचनाएँ लोड हो रही हैं...</div>
-  </section>
-
-  <section id="schemes-section">
-    <h2>सरकारी योजनाएँ</h2>
-    <div id="public-schemes">योजनाएँ लोड हो रही हैं...</div>
-    <p>
-      <a href="https://www.myscheme.gov.in/" target="_blank" rel="noopener">
-        सभी सरकारी योजनाएँ देखें
+    <div class="service-grid">
+      <a class="service-card" href="https://www.myscheme.gov.in/" target="_blank" rel="noopener">
+        <span>🏛️</span><h3>सरकारी योजनाएँ</h3><p>केंद्र और राज्य सरकार की योजनाएँ।</p>
       </a>
-    </p>
+      <a class="service-card" href="https://www.swayam.gov.in/" target="_blank" rel="noopener">
+        <span>🎓</span><h3>शिक्षा एवं कोर्स</h3><p>विद्यार्थियों के लिए मुफ्त ऑनलाइन कोर्स।</p>
+      </a>
+      <a class="service-card" href="https://www.ncs.gov.in/" target="_blank" rel="noopener">
+        <span>💼</span><h3>रोजगार सेवाएँ</h3><p>नौकरी और रोजगार की जानकारी।</p>
+      </a>
+      <a class="service-card" href="https://www.india.gov.in/" target="_blank" rel="noopener">
+        <span>🌐</span><h3>सरकारी पोर्टल</h3><p>भारत सरकार की आधिकारिक वेबसाइटें।</p>
+      </a>
+      <a class="service-card" href="https://bihar.gov.in/" target="_blank" rel="noopener">
+        <span>🏢</span><h3>बिहार सरकार</h3><p>बिहार सरकार की सेवाएँ और जानकारी।</p>
+      </a>
+      <a class="service-card" href="https://www.digilocker.gov.in/" target="_blank" rel="noopener">
+        <span>📁</span><h3>डिजिलॉकर</h3><p>डिजिटल दस्तावेजों की सुविधा।</p>
+      </a>
+    </div>
   </section>
 
-  <section id="admin-section">
-    <h2>वेबसाइट एडमिन लॉगिन</h2>
+  <section class="section content-section" id="news">
+    <div class="section-heading">
+      <span>VILLAGE UPDATES</span>
+      <h2>📰 गाँव की ताजा खबरें</h2>
+      <p>कपैया गाँव की नई खबरें और अपडेट।</p>
+    </div>
+    <div id="public-news" class="dynamic-list">खबरें लोड हो रही हैं...</div>
+  </section>
 
-    <form id="login-form">
+  <section class="section content-section" id="notices">
+    <div class="section-heading">
+      <span>PUBLIC ANNOUNCEMENTS</span>
+      <h2>📢 गाँव की सूचनाएँ एवं नोटिस</h2>
+      <p>जरूरी सूचनाएँ यहाँ देखें।</p>
+    </div>
+    <div id="public-notices" class="dynamic-list">सूचनाएँ लोड हो रही हैं...</div>
+  </section>
+
+  <section class="section content-section" id="schemes">
+    <div class="section-heading">
+      <span>GOVERNMENT SCHEMES</span>
+      <h2>🏛️ सरकारी योजनाएँ</h2>
+      <p>योजनाओं की जानकारी और आधिकारिक लिंक।</p>
+    </div>
+    <div id="public-schemes" class="dynamic-list">योजनाओं की जानकारी लोड हो रही है...</div>
+    <a class="text-link" href="https://www.myscheme.gov.in/" target="_blank" rel="noopener">सभी सरकारी योजनाएँ देखें →</a>
+  </section>
+
+  <section class="section admin-section" id="admin-section">
+    <div class="section-heading">
+      <span>ADMINISTRATION</span>
+      <h2>वेबसाइट एडमिन लॉगिन</h2>
+      <p>केवल अधिकृत एडमिन के लिए।</p>
+    </div>
+
+    <form id="login-form" class="admin-form">
       <label for="admin-email">Admin Email</label>
       <input type="email" id="admin-email" required placeholder="Admin Email">
-
       <label for="admin-password">Password</label>
       <input type="password" id="admin-password" required placeholder="Password">
-
-      <button type="submit">Login</button>
+      <button type="submit">Secure Login</button>
     </form>
 
     <p id="login-message" aria-live="polite"></p>
 
     <div id="admin-dashboard" hidden>
       <h2>Admin Dashboard</h2>
-      <p>आप Admin के रूप में लॉगिन हैं।</p>
 
       <h3>नई खबर प्रकाशित करें</h3>
-      <form id="news-form">
+      <form id="news-form" class="admin-form">
         <label for="news-title">खबर का शीर्षक</label>
-        <input type="text" id="news-title" required maxlength="150">
+        <input id="news-title" type="text" required maxlength="150">
         <label for="news-message">खबर की जानकारी</label>
         <textarea id="news-message" required maxlength="5000"></textarea>
         <button type="submit">खबर प्रकाशित करें</button>
       </form>
 
       <h3>नया नोटिस प्रकाशित करें</h3>
-      <form id="notice-form">
+      <form id="notice-form" class="admin-form">
         <label for="notice-title">नोटिस का शीर्षक</label>
-        <input type="text" id="notice-title" required maxlength="150">
+        <input id="notice-title" type="text" required maxlength="150">
         <label for="notice-message">नोटिस की जानकारी</label>
         <textarea id="notice-message" required maxlength="5000"></textarea>
         <button type="submit">नोटिस प्रकाशित करें</button>
       </form>
 
       <h3>नई सरकारी योजना जोड़ें</h3>
-      <form id="scheme-form">
+      <form id="scheme-form" class="admin-form">
         <label for="scheme-title">योजना का नाम</label>
-        <input type="text" id="scheme-title" required maxlength="150">
+        <input id="scheme-title" type="text" required maxlength="150">
         <label for="scheme-message">योजना की जानकारी</label>
         <textarea id="scheme-message" required maxlength="5000"></textarea>
         <label for="scheme-link">आधिकारिक वेबसाइट लिंक</label>
-        <input type="url" id="scheme-link" placeholder="https://example.gov.in">
+        <input id="scheme-link" type="url" placeholder="https://example.gov.in">
         <button type="submit">योजना प्रकाशित करें</button>
       </form>
 
@@ -111,8 +160,12 @@
   </section>
 </main>
 
-<footer>
-  © Digital Village Portal – Kapeya | Owner: RAMNANDAN KUMAR
+<footer class="site-footer">
+  <h2>Digital Village Portal – Kapeya</h2>
+  <p>कपैया गाँव | पंचायत मकदुमपुर | प्रखंड टिकारी | जिला गया, बिहार</p>
+  <p>Owner: RAMNANDAN KUMAR</p>
+  <p>Contact: ramnandankumar318@gmail.com</p>
+  <p>© 2026 Digital Village Portal. All Rights Reserved.</p>
 </footer>
 
 <script type="module" src="app.js"></script>
