@@ -1,0 +1,27 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == "ramnandankumar318@gmail.com"
+        && request.auth.token.email_verified == true;
+    }
+
+    match /{collection}/{document} {
+      allow read: if collection in [
+        "news", "notices", "schemes", "development",
+        "directory", "jobs", "gallery"
+      ];
+      allow write: if isAdmin();
+    }
+
+    match /complaints/{complaintId} {
+      allow create: if request.resource.data.keys().hasOnly([
+        "name", "phone", "email", "subject",
+        "message", "createdAt", "status"
+      ]);
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}
