@@ -7,20 +7,85 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header><h1>Digital Village Portal</h1><p>कपैया गाँव | पंचायत मकदुमपुर | प्रखंड टिकारी | जिला गया, बिहार</p></header>
-  <main>
-    <section class="hero">
-      <h2>हमारे गाँव का डिजिटल पोर्टल</h2>
-      <p>गाँव की जानकारी, सरकारी योजनाएँ, शिक्षा, रोजगार और सूचनाएँ एक जगह।</p>
-    </section>
-    <section class="grid">
-      <article><h3>सरकारी योजनाएँ</h3><p>सरकारी योजनाओं की जानकारी और आधिकारिक लिंक।</p><a href="https://www.myscheme.gov.in/">MyScheme देखें</a></article>
-      <article><h3>शिक्षा एवं BCA</h3><p>विद्यार्थियों के लिए अध्ययन और डिजिटल संसाधन।</p><a href="https://www.swayam.gov.in/">मुफ्त कोर्स देखें</a></article>
-      <article><h3>रोजगार</h3><p>सरकारी और निजी रोजगार संबंधी उपयोगी लिंक।</p><a href="https://www.ncs.gov.in/">National Career Service</a></article>
-      <article><h3>गाँव की सूचनाएँ</h3><p>समाचार और नोटिस का सेक्शन। Firebase डेटा कनेक्शन अभी जोड़ना बाकी है।</p></article>
-    </section>
-    <section><h2>वेबसाइट एडमिन</h2><p>Admin Login और Firebase Dashboard इस starter package में अभी सक्रिय नहीं हैं। Firebase config और Firestore rules सेटअप के बाद अगला integration चरण करना होगा।</p></section>
-  </main>
-  <footer>© Digital Village Portal – Kapeya | Owner: RAMNANDAN KUMAR</footer>
+
+<header>
+  <h1>Digital Village Portal</h1>
+  <p>कपैया गाँव | पंचायत मकदुमपुर | प्रखंड टिकारी | जिला गया, बिहार</p>
+</header>
+
+<main>
+  <section class="hero">
+    <h2>हमारे गाँव का डिजिटल पोर्टल</h2>
+    <p>गाँव की जानकारी, सरकारी योजनाएँ, शिक्षा, रोजगार और सूचनाएँ एक जगह।</p>
+  </section>
+
+  <section class="grid">
+    <article>
+      <h3>सरकारी योजनाएँ</h3>
+      <p>सरकारी योजनाओं की जानकारी और आधिकारिक लिंक।</p>
+      <a href="https://www.myscheme.gov.in/" target="_blank">MyScheme देखें</a>
+    </article>
+
+    <article>
+      <h3>शिक्षा एवं BCA</h3>
+      <p>विद्यार्थियों के लिए अध्ययन और डिजिटल संसाधन।</p>
+      <a href="https://www.swayam.gov.in/" target="_blank">मुफ्त कोर्स देखें</a>
+    </article>
+
+    <article>
+      <h3>रोजगार</h3>
+      <p>सरकारी और निजी रोजगार संबंधी उपयोगी लिंक।</p>
+      <a href="https://www.ncs.gov.in/" target="_blank">National Career Service</a>
+    </article>
+  </section>
+
+  <section>
+    <h2>गाँव की सूचनाएँ एवं नोटिस</h2>
+    <div id="public-notices">
+      <p>सूचनाएँ लोड हो रही हैं...</p>
+    </div>
+  </section>
+
+  <section id="admin-section">
+    <h2>वेबसाइट एडमिन लॉगिन</h2>
+
+    <form id="login-form">
+      <label for="admin-email">Admin Email</label>
+      <input type="email" id="admin-email" required
+        placeholder="अपना Admin Email लिखें">
+
+      <label for="admin-password">Password</label>
+      <input type="password" id="admin-password" required
+        placeholder="अपना Password लिखें">
+
+      <button type="submit">Login</button>
+    </form>
+
+    <p id="login-message" aria-live="polite"></p>
+
+    <div id="admin-dashboard" hidden>
+      <h3>Admin Dashboard</h3>
+      <p id="admin-status">आप लॉगिन हैं।</p>
+
+      <form id="notice-form">
+        <label for="notice-title">नोटिस का शीर्षक</label>
+        <input type="text" id="notice-title" required>
+
+        <label for="notice-message">नोटिस की जानकारी</label>
+        <textarea id="notice-message" required></textarea>
+
+        <button type="submit">नोटिस प्रकाशित करें</button>
+      </form>
+
+      <button type="button" id="logout-button">Logout</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © Digital Village Portal – Kapeya | Owner: RAMNANDAN KUMAR
+</footer>
+
+<script type="module" src="app.js"></script>
 </body>
 </html>
