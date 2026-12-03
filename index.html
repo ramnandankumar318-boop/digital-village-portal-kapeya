@@ -24,32 +24,38 @@
     <article>
       <h3>सरकारी योजनाएँ</h3>
       <p>सरकारी योजनाओं की जानकारी और आधिकारिक लिंक।</p>
-      <a href="https://www.myscheme.gov.in/" target="_blank">MyScheme देखें</a>
+      <a href="https://www.myscheme.gov.in/" target="_blank" rel="noopener">MyScheme देखें</a>
     </article>
     <article>
       <h3>शिक्षा एवं BCA</h3>
       <p>विद्यार्थियों के लिए अध्ययन और डिजिटल संसाधन।</p>
-      <a href="https://www.swayam.gov.in/" target="_blank">मुफ्त कोर्स देखें</a>
+      <a href="https://www.swayam.gov.in/" target="_blank" rel="noopener">मुफ्त कोर्स देखें</a>
     </article>
     <article>
       <h3>रोजगार</h3>
       <p>सरकारी और निजी रोजगार संबंधी उपयोगी लिंक।</p>
-      <a href="https://www.ncs.gov.in/" target="_blank">National Career Service</a>
+      <a href="https://www.ncs.gov.in/" target="_blank" rel="noopener">National Career Service</a>
     </article>
   </section>
 
   <section>
     <h2>गाँव की ताजा खबरें</h2>
-    <div id="public-news">
-      <p>खबरें लोड हो रही हैं...</p>
-    </div>
+    <div id="public-news">खबरें लोड हो रही हैं...</div>
   </section>
 
   <section>
     <h2>गाँव की सूचनाएँ एवं नोटिस</h2>
-    <div id="public-notices">
-      <p>सूचनाएँ लोड हो रही हैं...</p>
-    </div>
+    <div id="public-notices">सूचनाएँ लोड हो रही हैं...</div>
+  </section>
+
+  <section id="schemes-section">
+    <h2>सरकारी योजनाएँ</h2>
+    <div id="public-schemes">योजनाएँ लोड हो रही हैं...</div>
+    <p>
+      <a href="https://www.myscheme.gov.in/" target="_blank" rel="noopener">
+        सभी सरकारी योजनाएँ देखें
+      </a>
+    </p>
   </section>
 
   <section id="admin-section">
@@ -68,29 +74,36 @@
     <p id="login-message" aria-live="polite"></p>
 
     <div id="admin-dashboard" hidden>
-      <h3>Admin Dashboard</h3>
-      <p id="admin-status">आप लॉगिन हैं।</p>
+      <h2>Admin Dashboard</h2>
+      <p>आप Admin के रूप में लॉगिन हैं।</p>
 
       <h3>नई खबर प्रकाशित करें</h3>
       <form id="news-form">
         <label for="news-title">खबर का शीर्षक</label>
         <input type="text" id="news-title" required maxlength="150">
-
-        <label for="news-message">खबर की पूरी जानकारी</label>
+        <label for="news-message">खबर की जानकारी</label>
         <textarea id="news-message" required maxlength="5000"></textarea>
-
         <button type="submit">खबर प्रकाशित करें</button>
       </form>
 
       <h3>नया नोटिस प्रकाशित करें</h3>
       <form id="notice-form">
         <label for="notice-title">नोटिस का शीर्षक</label>
-        <input type="text" id="notice-title" required>
-
+        <input type="text" id="notice-title" required maxlength="150">
         <label for="notice-message">नोटिस की जानकारी</label>
-        <textarea id="notice-message" required></textarea>
-
+        <textarea id="notice-message" required maxlength="5000"></textarea>
         <button type="submit">नोटिस प्रकाशित करें</button>
+      </form>
+
+      <h3>नई सरकारी योजना जोड़ें</h3>
+      <form id="scheme-form">
+        <label for="scheme-title">योजना का नाम</label>
+        <input type="text" id="scheme-title" required maxlength="150">
+        <label for="scheme-message">योजना की जानकारी</label>
+        <textarea id="scheme-message" required maxlength="5000"></textarea>
+        <label for="scheme-link">आधिकारिक वेबसाइट लिंक</label>
+        <input type="url" id="scheme-link" placeholder="https://example.gov.in">
+        <button type="submit">योजना प्रकाशित करें</button>
       </form>
 
       <button type="button" id="logout-button">Logout</button>
@@ -105,34 +118,3 @@
 <script type="module" src="app.js"></script>
 </body>
 </html>
-<section id="admin-section">
-  
-<section id="schemes-section">
-  <h2>सरकारी योजनाएँ</h2>
-  <div id="public-schemes">
-    <p>सरकारी योजनाओं की जानकारी लोड हो रही है...</p>
-  </div>
-
-  <p>
-    <a href="https://www.myscheme.gov.in/" target="_blank">
-      सभी सरकारी योजनाएँ देखें
-    </a>
-  </p>
-</section>
-  
-<h3>नई सरकारी योजना जोड़ें</h3>
-
-<form id="scheme-form">
-  <label for="scheme-title">योजना का नाम</label>
-  <input type="text" id="scheme-title" required maxlength="150">
-
-  <label for="scheme-message">योजना की जानकारी</label>
-  <textarea id="scheme-message" required maxlength="5000"></textarea>
-
-  <label for="scheme-link">आधिकारिक वेबसाइट लिंक</label>
-  <input type="url" id="scheme-link" placeholder="https://example.gov.in">
-
-  <button type="submit">योजना प्रकाशित करें</button>
-</form>
-  
-<button type="button" id="logout-button">Logout</button>
