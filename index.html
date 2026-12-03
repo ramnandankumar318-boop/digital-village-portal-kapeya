@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="hi">
 <head>
@@ -25,18 +26,23 @@
       <p>सरकारी योजनाओं की जानकारी और आधिकारिक लिंक।</p>
       <a href="https://www.myscheme.gov.in/" target="_blank">MyScheme देखें</a>
     </article>
-
     <article>
       <h3>शिक्षा एवं BCA</h3>
       <p>विद्यार्थियों के लिए अध्ययन और डिजिटल संसाधन।</p>
       <a href="https://www.swayam.gov.in/" target="_blank">मुफ्त कोर्स देखें</a>
     </article>
-
     <article>
       <h3>रोजगार</h3>
       <p>सरकारी और निजी रोजगार संबंधी उपयोगी लिंक।</p>
       <a href="https://www.ncs.gov.in/" target="_blank">National Career Service</a>
     </article>
+  </section>
+
+  <section>
+    <h2>गाँव की ताजा खबरें</h2>
+    <div id="public-news">
+      <p>खबरें लोड हो रही हैं...</p>
+    </div>
   </section>
 
   <section>
@@ -51,12 +57,10 @@
 
     <form id="login-form">
       <label for="admin-email">Admin Email</label>
-      <input type="email" id="admin-email" required
-        placeholder="अपना Admin Email लिखें">
+      <input type="email" id="admin-email" required placeholder="Admin Email">
 
       <label for="admin-password">Password</label>
-      <input type="password" id="admin-password" required
-        placeholder="अपना Password लिखें">
+      <input type="password" id="admin-password" required placeholder="Password">
 
       <button type="submit">Login</button>
     </form>
@@ -67,6 +71,18 @@
       <h3>Admin Dashboard</h3>
       <p id="admin-status">आप लॉगिन हैं।</p>
 
+      <h3>नई खबर प्रकाशित करें</h3>
+      <form id="news-form">
+        <label for="news-title">खबर का शीर्षक</label>
+        <input type="text" id="news-title" required maxlength="150">
+
+        <label for="news-message">खबर की पूरी जानकारी</label>
+        <textarea id="news-message" required maxlength="5000"></textarea>
+
+        <button type="submit">खबर प्रकाशित करें</button>
+      </form>
+
+      <h3>नया नोटिस प्रकाशित करें</h3>
       <form id="notice-form">
         <label for="notice-title">नोटिस का शीर्षक</label>
         <input type="text" id="notice-title" required>
