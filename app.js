@@ -16,6 +16,9 @@ import {
   collection,
   addDoc,
   getDocs,
+  doc,
+  updateDoc,
+  deleteDoc,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
@@ -39,6 +42,8 @@ function showMessage(message) {
   if (loginMessage) loginMessage.textContent = message;
 }
 
+let currentAdmin = false;
+
 async function loadCollection(name, containerId) {
   const container = $(containerId);
   if (!container) return;
@@ -54,14 +59,16 @@ async function loadCollection(name, containerId) {
       return;
     }
 
-    snapshot.forEach((doc) => {
-      const data = doc.data();
+    snapshot.forEach((item) => {
+      const data = item.data();
       const article = document.createElement("article");
-      const heading = document.createElement("h3");
-      const paragraph = document.createElement("p");
 
+      const heading = document.createElement("h3");
       heading.textContent = data.title || "जानकारी";
+
+      const paragraph = document.createElement("p");
       paragraph.textContent = data.message || "";
+
       article.append(heading, paragraph);
 
       if (name === "schemes" && data.link &&
@@ -72,6 +79,74 @@ async function loadCollection(name, containerId) {
         link.target = "_blank";
         link.rel = "noopener noreferrer";
         article.appendChild(link);
+      }
+
+      if (currentAdmin) {
+        const controls = document.createElement("div");
+        controls.style.display = "flex";
+        controls.style.gap = "10px";
+        controls.style.marginTop = "15px";
+
+        const editButton = document.createElement("button");
+        editButton.type = "button";
+        editButton.textContent = "✏️ Edit";
+        editButton.addEventListener("click", async () => {
+          const newTitle = prompt("नया शीर्षक:", data.title || "");
+          if (newTitle === null) return;
+
+          const newMessage = prompt("नई जानकारी:", data.message || "");
+          if (newMessage === null) return;
+
+          if (!newTitle.trim() || !newMessage.trim()) {
+            alert("शीर्षक और जानकारी खाली नहीं हो सकते।");
+            return;
+          }
+
+          const changes = {
+            title: newTitle.trim(),
+            message: newMessage.trim()
+          };
+
+          if (name === "schemes") {
+            const newLink = prompt("आधिकारिक लिंक:", data.link || "");
+            if (newLink === null) return;
+
+            if (newLink.trim() &&
+                !/^https?:\/\//i.test(newLink.trim())) {
+              alert("कृपया सही वेबसाइट लिंक डालें।");
+              return;
+            }
+            changes.link = newLink.trim();
+          }
+
+          try {
+            await updateDoc(doc(db, name, item.id), changes);
+            alert("जानकारी सफलतापूर्वक अपडेट हुई!");
+            loadAll();
+          } catch (error) {
+            alert("अपडेट नहीं हुआ: " + error.message);
+          }
+        });
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.textContent = "🗑️ Delete";
+        deleteButton.addEventListener("click", async () => {
+          if (!confirm("क्या आप यह जानकारी हमेशा के लिए हटाना चाहते हैं?")) {
+            return;
+          }
+
+          try {
+            await deleteDoc(doc(db, name, item.id));
+            alert("जानकारी सफलतापूर्वक हटाई गई!");
+            loadAll();
+          } catch (error) {
+            alert("हटाया नहीं जा सका: " + error.message);
+          }
+        });
+
+        controls.append(editButton, deleteButton);
+        article.appendChild(controls);
       }
 
       container.appendChild(article);
@@ -86,36 +161,6 @@ function loadAll() {
   loadCollection("news", "public-news");
   loadCollection("notices", "public-notices");
   loadCollection("schemes", "public-schemes");
-}
-
-if (loginForm) {
-  loginForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
-
-    const email = $("admin-email").value.trim().toLowerCase();
-    const password = $("admin-password").value;
-
-    if (email !== ADMIN_EMAIL) {
-      showMessage("यह Admin Email अधिकृत नहीं है।");
-      return;
-    }
-
-    try {
-      showMessage("Login हो रहा है...");
-      const result = await signInWithEmailAndPassword(auth, email, password);
-
-      if (!result.user.emailVerified) {
-        await sendEmailVerification(result.user);
-        await signOut(auth);
-        showMessage("Email Verify करके फिर Login करें। Verification Link भेजा गया है।");
-        return;
-      }
-
-      showMessage("Admin Login सफल!");
-    } catch (error) {
-      showMessage("Login असफल: " + error.message);
-    }
-  });
 }
 
 async function publish(form, collectionName, titleId, messageId, extra = {}) {
@@ -148,6 +193,36 @@ async function publish(form, collectionName, titleId, messageId, extra = {}) {
   } catch (error) {
     showMessage("प्रकाशित नहीं हुआ: " + error.message);
   }
+}
+
+if (loginForm) {
+  loginForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const email = $("admin-email").value.trim().toLowerCase();
+    const password = $("admin-password").value;
+
+    if (email !== ADMIN_EMAIL) {
+      showMessage("यह Admin Email अधिकृत नहीं है।");
+      return;
+    }
+
+    try {
+      showMessage("Login हो रहा है...");
+      const result = await signInWithEmailAndPassword(auth, email, password);
+
+      if (!result.user.emailVerified) {
+        await sendEmailVerification(result.user);
+        await signOut(auth);
+        showMessage("Email Verify करके फिर Login करें।");
+        return;
+      }
+
+      showMessage("Admin Login सफल!");
+    } catch (error) {
+      showMessage("Login असफल: " + error.message);
+    }
+  });
 }
 
 if (newsForm) {
@@ -191,16 +266,20 @@ if (logoutButton) {
 }
 
 onAuthStateChanged(auth, (user) => {
-  const isAdmin = !!user &&
+  currentAdmin = !!user &&
     user.email === ADMIN_EMAIL &&
     user.emailVerified;
 
-  if (loginForm) loginForm.hidden = isAdmin;
-  if (dashboard) dashboard.hidden = !isAdmin;
+  if (loginForm) loginForm.hidden = currentAdmin;
+  if (dashboard) dashboard.hidden = !currentAdmin;
 
-  if (isAdmin) showMessage("आप Admin के रूप में Login हैं।");
+  if (currentAdmin) {
+    showMessage("आप Admin के रूप में Login हैं।");
+  }
+
+  loadAll();
 });
 
 loadAll();
 
-console.log("Digital Village Portal Firebase ready.");
+console.log("Digital Village Portal Admin Management Ready.");
