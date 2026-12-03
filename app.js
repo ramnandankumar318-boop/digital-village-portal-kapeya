@@ -1,4 +1,3 @@
-
 import { firebaseConfig } from "./firebase-config.js";
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
@@ -25,60 +24,132 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-window.villagePortal = {
-  login: async (email, password) => {
-    if (email.trim().toLowerCase() !== ADMIN_EMAIL) {
-      throw new Error("केवल अधिकृत Admin Login कर सकता है।");
+const loginForm = document.getElementById("login-form");
+const noticeForm = document.getElementById("notice-form");
+const logoutButton = document.getElementById("logout-button");
+const dashboard = document.getElementById("admin-dashboard");
+const loginMessage = document.getElementById("login-message");
+const publicNotices = document.getElementById("public-notices");
+
+function showMessage(message) {
+  loginMessage.textContent = message;
+}
+
+async function loadNotices() {
+  publicNotices.textContent = "सूचनाएँ लोड हो रही हैं...";
+
+  try {
+    const snapshot = await getDocs(collection(db, "notices"));
+    publicNotices.replaceChildren();
+
+    if (snapshot.empty) {
+      publicNotices.textContent = "अभी कोई सूचना उपलब्ध नहीं है।";
+      return;
     }
 
-    const result = await signInWithEmailAndPassword(
-      auth,
-      email.trim(),
-      password
-    );
+    snapshot.forEach((noticeDoc) => {
+      const data = noticeDoc.data();
+
+      const article = document.createElement("article");
+      const heading = document.createElement("h3");
+      const paragraph = document.createElement("p");
+
+      heading.textContent = data.title || "सूचना";
+      paragraph.textContent = data.message || "";
+
+      article.append(heading, paragraph);
+      publicNotices.appendChild(article);
+    });
+  } catch (error) {
+    publicNotices.textContent = "सूचनाएँ लोड नहीं हो सकीं।";
+    console.error(error);
+  }
+}
+
+loginForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const email = document.getElementById("admin-email").value.trim().toLowerCase();
+  const password = document.getElementById("admin-password").value;
+
+  if (email !== ADMIN_EMAIL) {
+    showMessage("यह Admin Email अधिकृत नहीं है।");
+    return;
+  }
+
+  try {
+    showMessage("Login हो रहा है...");
+
+    const result = await signInWithEmailAndPassword(auth, email, password);
 
     if (!result.user.emailVerified) {
       await sendEmailVerification(result.user);
       await signOut(auth);
-      throw new Error("पहले अपने Email को Verify करें। Verification link ईमेल पर भेजा गया है।");
+      showMessage("आपके Email पर Verification Link भेजा गया है। Email Verify करके फिर Login करें।");
+      return;
     }
 
-    return "Admin Login सफल!";
-  },
+    showMessage("Admin Login सफल!");
+  } catch (error) {
+    showMessage("Login असफल: " + error.message);
+  }
+});
 
-  logout: () => signOut(auth),
+noticeForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
 
-  addNotice: async (title, message) => {
-    if (!auth.currentUser ||
-        auth.currentUser.email !== ADMIN_EMAIL ||
-        !auth.currentUser.emailVerified) {
-      throw new Error("केवल Verified Admin सूचना जोड़ सकता है।");
-    }
+  const user = auth.currentUser;
 
-    return addDoc(collection(db, "notices"), {
+  if (!user || user.email !== ADMIN_EMAIL || !user.emailVerified) {
+    showMessage("केवल Verified Admin नोटिस प्रकाशित कर सकता है।");
+    return;
+  }
+
+  const title = document.getElementById("notice-title").value.trim();
+  const message = document.getElementById("notice-message").value.trim();
+
+  if (!title || !message) {
+    showMessage("कृपया शीर्षक और सूचना दोनों भरें।");
+    return;
+  }
+
+  try {
+    await addDoc(collection(db, "notices"), {
       title,
       message,
       createdAt: serverTimestamp()
     });
-  },
 
-  getNotices: async () => {
-    const snapshot = await getDocs(collection(db, "notices"));
-    return snapshot.docs.map(doc => ({
-      id: doc.id,
-      ...doc.data()
-    }));
+    noticeForm.reset();
+    showMessage("नोटिस सफलतापूर्वक प्रकाशित हुआ!");
+    await loadNotices();
+  } catch (error) {
+    showMessage("नोटिस प्रकाशित नहीं हुआ: " + error.message);
   }
-};
-
-onAuthStateChanged(auth, user => {
-  window.dispatchEvent(new CustomEvent("admin-auth-changed", {
-    detail: {
-      loggedIn: !!user && user.email === ADMIN_EMAIL && user.emailVerified,
-      email: user?.email || null
-    }
-  }));
 });
 
-console.log("Digital Village Portal Firebase connected.");
+logoutButton.addEventListener("click", async () => {
+  try {
+    await signOut(auth);
+    showMessage("आप Logout हो गए हैं।");
+  } catch (error) {
+    showMessage("Logout में समस्या: " + error.message);
+  }
+});
 
+onAuthStateChanged(auth, (user) => {
+  const isAdmin = !!user &&
+    user.email === ADMIN_EMAIL &&
+    user.emailVerified;
+
+  loginForm.hidden = isAdmin;
+  dashboard.hidden = !isAdmin;
+
+  if (isAdmin) {
+    showMessage("आप Admin के रूप में Login हैं।");
+  }
+});
+
+loadNotices();
+
+console.log("Digital Village Portal Firebase initialized.");
