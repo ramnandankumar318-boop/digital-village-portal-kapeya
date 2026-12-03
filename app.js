@@ -26,44 +26,53 @@ const db = getFirestore(app);
 
 const loginForm = document.getElementById("login-form");
 const noticeForm = document.getElementById("notice-form");
+const newsForm = document.getElementById("news-form");
 const logoutButton = document.getElementById("logout-button");
 const dashboard = document.getElementById("admin-dashboard");
 const loginMessage = document.getElementById("login-message");
 const publicNotices = document.getElementById("public-notices");
+const publicNews = document.getElementById("public-news");
 
 function showMessage(message) {
   loginMessage.textContent = message;
 }
 
-async function loadNotices() {
-  publicNotices.textContent = "सूचनाएँ लोड हो रही हैं...";
+async function loadCollection(collectionName, container) {
+  container.textContent = "जानकारी लोड हो रही है...";
 
   try {
-    const snapshot = await getDocs(collection(db, "notices"));
-    publicNotices.replaceChildren();
+    const snapshot = await getDocs(collection(db, collectionName));
+    container.replaceChildren();
 
     if (snapshot.empty) {
-      publicNotices.textContent = "अभी कोई सूचना उपलब्ध नहीं है।";
+      container.textContent = "अभी कोई जानकारी उपलब्ध नहीं है।";
       return;
     }
 
-    snapshot.forEach((noticeDoc) => {
-      const data = noticeDoc.data();
-
+    snapshot.forEach((item) => {
+      const data = item.data();
       const article = document.createElement("article");
       const heading = document.createElement("h3");
       const paragraph = document.createElement("p");
 
-      heading.textContent = data.title || "सूचना";
+      heading.textContent = data.title || "जानकारी";
       paragraph.textContent = data.message || "";
 
       article.append(heading, paragraph);
-      publicNotices.appendChild(article);
+      container.appendChild(article);
     });
   } catch (error) {
-    publicNotices.textContent = "सूचनाएँ लोड नहीं हो सकीं।";
-    console.error(error);
+    container.textContent = "जानकारी लोड नहीं हो सकी।";
+    console.error(collectionName, error);
   }
+}
+
+function loadNotices() {
+  return loadCollection("notices", publicNotices);
+}
+
+function loadNews() {
+  return loadCollection("news", publicNews);
 }
 
 loginForm.addEventListener("submit", async (event) => {
@@ -92,6 +101,39 @@ loginForm.addEventListener("submit", async (event) => {
     showMessage("Admin Login सफल!");
   } catch (error) {
     showMessage("Login असफल: " + error.message);
+  }
+});
+
+newsForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const user = auth.currentUser;
+
+  if (!user || user.email !== ADMIN_EMAIL || !user.emailVerified) {
+    showMessage("केवल Verified Admin खबर प्रकाशित कर सकता है।");
+    return;
+  }
+
+  const title = document.getElementById("news-title").value.trim();
+  const message = document.getElementById("news-message").value.trim();
+
+  if (!title || !message) {
+    showMessage("कृपया खबर का शीर्षक और जानकारी भरें।");
+    return;
+  }
+
+  try {
+    await addDoc(collection(db, "news"), {
+      title,
+      message,
+      createdAt: serverTimestamp()
+    });
+
+    newsForm.reset();
+    showMessage("खबर सफलतापूर्वक प्रकाशित हुई!");
+    await loadNews();
+  } catch (error) {
+    showMessage("खबर प्रकाशित नहीं हुई: " + error.message);
   }
 });
 
@@ -151,5 +193,6 @@ onAuthStateChanged(auth, (user) => {
 });
 
 loadNotices();
+loadNews();
 
-console.log("Digital Village Portal Firebase initialized.");
+console.log("Digital Village Portal News and Notice system ready.");
