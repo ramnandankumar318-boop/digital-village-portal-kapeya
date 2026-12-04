@@ -16,7 +16,9 @@ import {
   collection,
   addDoc,
   getDocs,
+  getDoc,
   doc,
+  setDoc,
   updateDoc,
   deleteDoc,
   serverTimestamp
@@ -232,7 +234,9 @@ if (complaintForm) {
         createdAt: serverTimestamp(),
         status: "Pending"
       });
-
+await setDoc(doc(db, "complaintStatus", complaintRef.id), {
+  status: "Pending"
+});
       complaintForm.reset();
       status.textContent = `आपकी शिकायत सफलतापूर्वक जमा हो गई। आपका Tracking ID: ${complaintRef.id}`;
     } catch (error) {
@@ -401,6 +405,9 @@ const filteredDocs = snapshot.docs.filter((item) => {
           await updateDoc(doc(db, "complaints", item.id), {
             status: nextStatus
           });
+          await setDoc(doc(db, "complaintStatus", item.id), {
+  status: nextStatus
+}, { merge: true });
           alert("शिकायत की स्थिति अपडेट हो गई।");
           loadComplaints();
         } catch (error) {
