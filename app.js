@@ -436,9 +436,7 @@ const filteredDocs = snapshot.docs.filter((item) => {
           await updateDoc(doc(db, "complaints", item.id), {
             status: nextStatus
           });
-          await updateDoc(doc(db, "complaintStatus", item.id), {
-  status: nextStatus
-});
+    
           await setDoc(doc(db, "complaintStatus", item.id), {
   status: nextStatus
 }, { merge: true });
