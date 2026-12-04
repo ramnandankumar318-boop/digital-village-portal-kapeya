@@ -245,7 +245,38 @@ await setDoc(doc(db, "complaintStatus", complaintRef.id), {
     }
   });
 }
+// Public complaint status tracking
+const trackingForm = $("tracking-form");
 
+if (trackingForm) {
+  trackingForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const trackingId = $("tracking-id").value.trim();
+    const result = $("tracking-result");
+
+    result.textContent = "शिकायत की स्थिति जाँची जा रही है...";
+
+    try {
+      const statusRef = doc(db, "complaintStatus", trackingId);
+      const statusSnap = await getDoc(statusRef);
+
+      if (!statusSnap.exists()) {
+        result.textContent = "गलत Tracking ID या शिकायत उपलब्ध नहीं है।";
+        return;
+      }
+
+      const data = statusSnap.data();
+
+      result.textContent =
+        "आपकी शिकायत की स्थिति: " +
+        (data.status === "Resolved" ? "समाधान हो गया है" : "Pending - प्रक्रिया जारी है");
+    } catch (error) {
+      console.error("Tracking error:", error);
+      result.textContent = "स्थिति नहीं मिल सकी। कृपया दोबारा प्रयास करें।";
+    }
+  });
+}
 // Admin complaint dashboard
 const stats = document.createElement("div");
 stats.id = "complaint-stats";
