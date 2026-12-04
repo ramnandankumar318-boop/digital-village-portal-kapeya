@@ -141,7 +141,25 @@
     <p id="complaint-status" aria-live="polite"></p>
   </form>
 </section>
-  
+  <section class="section content-section" id="complaint-tracking">
+  <div class="section-heading">
+    <span>COMPLAINT TRACKING</span>
+    <h2>🔎 शिकायत की स्थिति जानें</h2>
+    <p>अपना Tracking ID डालकर शिकायत की स्थिति देखें।</p>
+  </div>
+
+  <form id="tracking-form" class="admin-form">
+    <label for="tracking-id">अपना Tracking ID डालें</label>
+    <input
+      type="text"
+      id="tracking-id"
+      required
+      placeholder="Tracking ID यहाँ लिखें"
+    >
+    <button type="submit">स्थिति देखें</button>
+    <p id="tracking-result" aria-live="polite"></p>
+  </form>
+  </section>
   <section class="section admin-section" id="admin-section">
     <div class="section-heading">
       <span>ADMINISTRATION</span>
