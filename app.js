@@ -55,16 +55,12 @@ async function loadCollection(name, containerId) {
     const snapshot = await getDocs(collection(db, name));
     container.replaceChildren();
 
-    if (filteredDocs.length === 0) {
-  container.textContent = "कोई शिकायत नहीं मिली।";
+   if (snapshot.empty) {
+  container.textContent = "अभी कोई जानकारी उपलब्ध नहीं है।";
   return;
-    }
+}
 
-    filteredDocs.forEach((item) => {
-      if (snapshot.empty) {
-  container.textContent = "अभी कोई शिकायत उपलब्ध नहीं है।";
-  return;
-      }
+snapshot.forEach((item) => {
       const data = item.data();
       const article = document.createElement("article");
 
@@ -363,12 +359,12 @@ const filteredDocs = snapshot.docs.filter((item) => {
 });
     container.replaceChildren();
 
-    if (snapshot.empty) {
-      container.textContent = "अभी कोई शिकायत उपलब्ध नहीं है।";
-      return;
+    if (filteredDocs.length === 0) {
+  container.textContent = "कोई शिकायत नहीं मिली।";
+  return;
     }
 
-    snapshot.forEach((item) => {
+    filteredDocs.forEach((item) => {
       const data = item.data();
 
       const card = document.createElement("article");
