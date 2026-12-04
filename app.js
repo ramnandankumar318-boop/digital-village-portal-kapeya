@@ -34,15 +34,16 @@ const loginForm = $("login-form");
 const newsForm = $("news-form");
 const noticeForm = $("notice-form");
 const schemeForm = $("scheme-form");
+const complaintForm = $("complaint-form");
 const logoutButton = $("logout-button");
 const dashboard = $("admin-dashboard");
 const loginMessage = $("login-message");
 
+let currentAdmin = false;
+
 function showMessage(message) {
   if (loginMessage) loginMessage.textContent = message;
 }
-
-let currentAdmin = false;
 
 async function loadCollection(name, containerId) {
   const container = $(containerId);
@@ -90,6 +91,7 @@ async function loadCollection(name, containerId) {
         const editButton = document.createElement("button");
         editButton.type = "button";
         editButton.textContent = "✏️ Edit";
+
         editButton.addEventListener("click", async () => {
           const newTitle = prompt("नया शीर्षक:", data.title || "");
           if (newTitle === null) return;
@@ -113,7 +115,7 @@ async function loadCollection(name, containerId) {
 
             if (newLink.trim() &&
                 !/^https?:\/\//i.test(newLink.trim())) {
-              alert("कृपया सही वेबसाइट लिंक डालें।");
+              alert("सही वेबसाइट लिंक डालें।");
               return;
             }
             changes.link = newLink.trim();
@@ -131,6 +133,7 @@ async function loadCollection(name, containerId) {
         const deleteButton = document.createElement("button");
         deleteButton.type = "button";
         deleteButton.textContent = "🗑️ Delete";
+
         deleteButton.addEventListener("click", async () => {
           if (!confirm("क्या आप यह जानकारी हमेशा के लिए हटाना चाहते हैं?")) {
             return;
@@ -195,6 +198,145 @@ async function publish(form, collectionName, titleId, messageId, extra = {}) {
   }
 }
 
+// Online complaint form
+if (complaintForm) {
+  complaintForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const name = $("complaint-name").value.trim();
+    const phone = $("complaint-phone").value.trim();
+    const email = $("complaint-email").value.trim();
+    const subject = $("complaint-subject").value;
+    const message = $("complaint-message").value.trim();
+    const status = $("complaint-status");
+
+    if (!/^[0-9]{10}$/.test(phone)) {
+      status.textContent = "कृपया 10 अंकों का सही मोबाइल नंबर डालें।";
+      return;
+    }
+
+    if (!name || !subject || !message) {
+      status.textContent = "कृपया सभी जरूरी जानकारी भरें।";
+      return;
+    }
+
+    try {
+      status.textContent = "शिकायत जमा हो रही है...";
+
+      await addDoc(collection(db, "complaints"), {
+        name,
+        phone,
+        email,
+        subject,
+        message,
+        createdAt: serverTimestamp(),
+        status: "Pending"
+      });
+
+      complaintForm.reset();
+      status.textContent = "आपकी शिकायत सफलतापूर्वक जमा हो गई। धन्यवाद!";
+    } catch (error) {
+      console.error("Complaint error:", error);
+      status.textContent = "शिकायत जमा नहीं हो सकी। कृपया बाद में प्रयास करें।";
+    }
+  });
+}
+
+// Admin complaint dashboard
+function createComplaintPanel() {
+  if (!dashboard || $("admin-complaints-panel")) return;
+
+  const panel = document.createElement("section");
+  panel.id = "admin-complaints-panel";
+  panel.style.marginTop = "35px";
+
+  const heading = document.createElement("h2");
+  heading.textContent = "गाँव की ऑनलाइन शिकायतें";
+
+  const description = document.createElement("p");
+  description.textContent = "यह जानकारी केवल अधिकृत Admin को दिखाई देती है।";
+
+  const list = document.createElement("div");
+  list.id = "admin-complaints-list";
+  list.textContent = "शिकायतें लोड हो रही हैं...";
+
+  panel.append(heading, description, list);
+  dashboard.appendChild(panel);
+}
+
+async function loadComplaints() {
+  if (!currentAdmin) return;
+
+  createComplaintPanel();
+
+  const container = $("admin-complaints-list");
+  if (!container) return;
+
+  container.textContent = "शिकायतें लोड हो रही हैं...";
+
+  try {
+    const snapshot = await getDocs(collection(db, "complaints"));
+    container.replaceChildren();
+
+    if (snapshot.empty) {
+      container.textContent = "अभी कोई शिकायत उपलब्ध नहीं है।";
+      return;
+    }
+
+    snapshot.forEach((item) => {
+      const data = item.data();
+
+      const card = document.createElement("article");
+      card.style.background = "#f3f7fb";
+      card.style.padding = "18px";
+      card.style.margin = "15px 0";
+      card.style.borderRadius = "12px";
+
+      const title = document.createElement("h3");
+      title.textContent = data.subject || "शिकायत";
+
+      const details = document.createElement("p");
+      details.textContent =
+        "नाम: " + (data.name || "") +
+        " | मोबाइल: " + (data.phone || "") +
+        " | ईमेल: " + (data.email || "नहीं दिया गया");
+
+      const message = document.createElement("p");
+      message.textContent = "विवरण: " + (data.message || "");
+
+      const currentStatus = document.createElement("p");
+      currentStatus.textContent = "स्थिति: " + (data.status || "Pending");
+
+      const statusButton = document.createElement("button");
+      statusButton.type = "button";
+      statusButton.textContent =
+        data.status === "Resolved" ? "Pending करें" : "Resolved करें";
+
+      statusButton.addEventListener("click", async () => {
+        const nextStatus =
+          data.status === "Resolved" ? "Pending" : "Resolved";
+
+        try {
+          await updateDoc(doc(db, "complaints", item.id), {
+            status: nextStatus
+          });
+          alert("शिकायत की स्थिति अपडेट हो गई।");
+          loadComplaints();
+        } catch (error) {
+          alert("स्थिति अपडेट नहीं हुई: " + error.message);
+        }
+      });
+
+      card.append(title, details, message, currentStatus, statusButton);
+      container.appendChild(card);
+    });
+  } catch (error) {
+    console.error("Complaint loading error:", error);
+    container.textContent = "शिकायतें लोड नहीं हो सकीं।";
+  }
+}
+
+// Admin login
 if (loginForm) {
   loginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -209,6 +351,7 @@ if (loginForm) {
 
     try {
       showMessage("Login हो रहा है...");
+
       const result = await signInWithEmailAndPassword(auth, email, password);
 
       if (!result.user.emailVerified) {
@@ -275,6 +418,7 @@ onAuthStateChanged(auth, (user) => {
 
   if (currentAdmin) {
     showMessage("आप Admin के रूप में Login हैं।");
+    loadComplaints();
   }
 
   loadAll();
@@ -282,4 +426,4 @@ onAuthStateChanged(auth, (user) => {
 
 loadAll();
 
-console.log("Digital Village Portal Admin Management Ready.");
+console.log("Digital Village Portal Complaint System Ready.");
