@@ -250,7 +250,7 @@ stats.style.margin = "15px 0";
 stats.style.background = "#eaf2f8";
 stats.style.borderRadius = "12px";
 stats.textContent = "शिकायतों की रिपोर्ट लोड हो रही है...";
-function createComplaintPanel(const list = document.createElement("div");) {
+function createComplaintPanel() {
   if (!dashboard || $("admin-complaints-panel")) return;
 
   const panel = document.createElement("section");
