@@ -223,7 +223,7 @@ if (complaintForm) {
     try {
       status.textContent = "शिकायत जमा हो रही है...";
 
-      await addDoc(collection(db, "complaints"), {
+    const complaintRef = await addDoc(collection(db, "complaints"), {
         name,
         phone,
         email,
@@ -234,7 +234,7 @@ if (complaintForm) {
       });
 
       complaintForm.reset();
-      status.textContent = "आपकी शिकायत सफलतापूर्वक जमा हो गई। धन्यवाद!";
+      status.textContent = `आपकी शिकायत सफलतापूर्वक जमा हो गई। आपका Tracking ID: ${complaintRef.id}`;
     } catch (error) {
       console.error("Complaint error:", error);
       status.textContent = "शिकायत जमा नहीं हो सकी। कृपया बाद में प्रयास करें।";
