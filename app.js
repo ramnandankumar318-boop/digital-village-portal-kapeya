@@ -55,12 +55,16 @@ async function loadCollection(name, containerId) {
     const snapshot = await getDocs(collection(db, name));
     container.replaceChildren();
 
-    if (snapshot.empty) {
-      container.textContent = "अभी कोई जानकारी उपलब्ध नहीं है।";
-      return;
+    if (filteredDocs.length === 0) {
+  container.textContent = "कोई शिकायत नहीं मिली।";
+  return;
     }
 
-    snapshot.forEach((item) => {
+    filteredDocs.forEach((item) => {
+      if (snapshot.empty) {
+  container.textContent = "अभी कोई शिकायत उपलब्ध नहीं है।";
+  return;
+      }
       const data = item.data();
       const article = document.createElement("article");
 
@@ -262,12 +266,54 @@ function createComplaintPanel() {
 
   const description = document.createElement("p");
   description.textContent = "यह जानकारी केवल अधिकृत Admin को दिखाई देती है।";
+const searchBox = document.createElement("input");
+searchBox.id = "complaint-search";
+searchBox.type = "search";
+searchBox.placeholder = "नाम या मोबाइल नंबर से शिकायत खोजें...";
+searchBox.style.width = "100%";
+searchBox.style.padding = "12px";
+searchBox.style.margin = "12px 0";
 
+const filterBox = document.createElement("select");
+filterBox.id = "complaint-filter";
+filterBox.style.width = "100%";
+filterBox.style.padding = "12px";
+filterBox.style.margin = "8px 0";
+
+[
+  ["All", "सभी शिकायतें"],
+  ["Pending", "Pending शिकायतें"],
+  ["Resolved", "Resolved शिकायतें"]
+].forEach(([value, label]) => {
+  const option = document.createElement("option");
+  option.value = value;
+  option.textContent = label;
+  filterBox.appendChild(option);
+});
+  let searchTimer;
+
+searchBox.addEventListener("input", () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    loadComplaints();
+  }, 400);
+});
+
+filterBox.addEventListener("change", () => {
+  loadComplaints();
+});
   const list = document.createElement("div");
   list.id = "admin-complaints-list";
   list.textContent = "शिकायतें लोड हो रही हैं...";
 
-  panel.append(heading, description, stats, list);
+  panel.append(
+  heading,
+  description,
+  stats,
+  searchBox,
+  filterBox,
+  list
+);
   dashboard.appendChild(panel);
 }
 
@@ -299,6 +345,22 @@ if (stats) {
   stats.textContent =
     `कुल शिकायतें: ${total} | Pending: ${pending} | Resolved: ${resolved}`;
 }
+    const searchTerm = $("complaint-search").value.trim().toLowerCase();
+const selectedStatus = $("complaint-filter").value;
+
+const filteredDocs = snapshot.docs.filter((item) => {
+  const data = item.data();
+
+  const matchesSearch =
+    (data.name || "").toLowerCase().includes(searchTerm) ||
+    (data.phone || "").includes(searchTerm);
+
+  const matchesStatus =
+    selectedStatus === "All" ||
+    (data.status || "Pending") === selectedStatus;
+
+  return matchesSearch && matchesStatus;
+});
     container.replaceChildren();
 
     if (snapshot.empty) {
