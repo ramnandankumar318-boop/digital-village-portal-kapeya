@@ -243,7 +243,14 @@ if (complaintForm) {
 }
 
 // Admin complaint dashboard
-function createComplaintPanel() {
+const stats = document.createElement("div");
+stats.id = "complaint-stats";
+stats.style.padding = "15px";
+stats.style.margin = "15px 0";
+stats.style.background = "#eaf2f8";
+stats.style.borderRadius = "12px";
+stats.textContent = "शिकायतों की रिपोर्ट लोड हो रही है...";
+function createComplaintPanel(const list = document.createElement("div");) {
   if (!dashboard || $("admin-complaints-panel")) return;
 
   const panel = document.createElement("section");
@@ -260,7 +267,7 @@ function createComplaintPanel() {
   list.id = "admin-complaints-list";
   list.textContent = "शिकायतें लोड हो रही हैं...";
 
-  panel.append(heading, description, list);
+  panel.append(heading, description, stats, list);
   dashboard.appendChild(panel);
 }
 
@@ -276,6 +283,22 @@ async function loadComplaints() {
 
   try {
     const snapshot = await getDocs(collection(db, "complaints"));
+    const stats = $("complaint-stats");
+
+if (stats) {
+  const total = snapshot.size;
+
+  const pending = snapshot.docs.filter(
+    item => (item.data().status || "Pending") === "Pending"
+  ).length;
+
+  const resolved = snapshot.docs.filter(
+    item => item.data().status === "Resolved"
+  ).length;
+
+  stats.textContent =
+    `कुल शिकायतें: ${total} | Pending: ${pending} | Resolved: ${resolved}`;
+}
     container.replaceChildren();
 
     if (snapshot.empty) {
