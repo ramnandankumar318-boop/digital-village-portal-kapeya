@@ -436,3 +436,341 @@ nav a:hover {
     font-size: 18px;
   }
 }
+
+/* =====================================
+   DIGITAL VILLAGE PORTAL - PREMIUM DESIGN
+   KAPEYA | GAYA | BIHAR
+===================================== */
+
+/* Smooth scrolling and section spacing */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 25px;
+}
+
+body {
+  font-family: "Noto Sans Devanagari", Arial, sans-serif;
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+
+section[id] {
+  scroll-margin-top: 20px;
+}
+
+/* Premium Header */
+.site-header {
+  position: relative;
+  background: linear-gradient(120deg, #091d32, #163f65);
+  border-bottom: 3px solid #d9a441;
+  box-shadow: 0 5px 22px rgba(0, 0, 0, 0.15);
+}
+
+.brand-logo {
+  box-shadow: 0 4px 12px rgba(217, 164, 65, 0.25);
+}
+
+.brand h1 {
+  letter-spacing: 0.2px;
+}
+
+/* Professional Navigation */
+nav {
+  gap: 10px;
+}
+
+nav a {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: all 0.25s ease;
+}
+
+nav a:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffd477;
+  transform: translateY(-2px);
+}
+
+/* Premium Hero */
+.hero {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(217,164,65,.22), transparent 30%),
+    linear-gradient(120deg, #091d32, #1769aa);
+}
+
+.hero h2 {
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.hero p {
+  line-height: 1.9;
+}
+
+.primary-btn,
+.secondary-btn {
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.primary-btn:hover {
+  background: #f2c66d;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,.2);
+}
+
+.secondary-btn:hover {
+  background: white;
+  color: #102b46;
+}
+
+/* Location Bar */
+.location-strip {
+  box-shadow: 0 3px 12px rgba(0,0,0,.04);
+}
+
+/* All Section Headings */
+.section h2 {
+  color: #102b46;
+  font-weight: 800;
+}
+
+.section > .container > h2 {
+  text-align: center;
+  margin-bottom: 12px;
+  font-size: clamp(23px, 4vw, 32px);
+}
+
+.section > .container > p {
+  text-align: center;
+  color: #64748b;
+  margin-bottom: 25px;
+}
+
+/* All New Section Cards */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 28px;
+}
+
+.card {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #e3eaf1;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 5px 18px rgba(16, 43, 70, 0.05);
+  transition: transform .25s ease, box-shadow .25s ease;
+  overflow-wrap: anywhere;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 18px;
+  right: 18px;
+  height: 3px;
+  border-radius: 0 0 5px 5px;
+  background: linear-gradient(90deg, #1769aa, #d9a441);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 32px rgba(16, 43, 70, 0.12);
+  border-color: #cbdbea;
+}
+
+.card h3 {
+  color: #102b46;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.5;
+  margin: 5px 0 12px;
+}
+
+.card p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 10px;
+}
+
+.card a {
+  display: inline-block;
+  margin-top: 9px;
+  padding: 8px 13px;
+  background: #edf5fc;
+  color: #1769aa;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: all .2s ease;
+}
+
+.card a:hover {
+  background: #1769aa;
+  color: #ffffff;
+}
+
+/* Different Section Backgrounds */
+#bca-learning,
+#competitive-exams,
+#farmer-services,
+#village-directory {
+  background: #f3f7fb;
+}
+
+#government-schemes,
+#digital-services,
+#emergency-help {
+  background: #ffffff;
+}
+
+#emergency-help .card h2 {
+  color: #b42323;
+  font-size: 30px;
+  margin: 12px 0;
+}
+
+/* Admin Area */
+.admin-form,
+#admin-dashboard {
+  border-radius: 16px;
+}
+
+.admin-form {
+  box-shadow: 0 10px 30px rgba(16, 43, 70, .08);
+}
+
+.admin-form button:hover,
+#logout-button:hover {
+  opacity: .9;
+  transform: translateY(-2px);
+}
+
+/* Keyboard Accessibility */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #d9a441;
+  outline-offset: 3px;
+}
+
+/* Footer */
+.site-footer {
+  background: linear-gradient(120deg, #091d32, #163f65);
+  border-top: 4px solid #d9a441;
+}
+
+.site-footer p {
+  line-height: 1.9;
+}
+
+/* Tablet Responsive */
+@media (max-width: 900px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  nav {
+    gap: 7px;
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 760px) {
+  .site-header {
+    padding: 15px 5%;
+  }
+
+  .brand {
+    width: 100%;
+  }
+
+  nav {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding: 8px 0 12px;
+    scrollbar-width: thin;
+  }
+
+  nav a {
+    flex: 0 0 auto;
+    font-size: 13px;
+    padding: 9px 12px;
+    background: rgba(255,255,255,.08);
+  }
+
+  .hero {
+    padding: 48px 6%;
+  }
+
+  .hero h2 {
+    font-size: 30px;
+  }
+
+  .section {
+    padding: 42px 5%;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+  }
+
+  .card {
+    padding: 17px;
+    border-radius: 13px;
+  }
+
+  .card h3 {
+    font-size: 16px;
+  }
+
+  .card a {
+    font-size: 12px;
+    padding: 7px 10px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 420px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .brand h1 {
+    font-size: 17px;
+  }
+
+  .hero h2 {
+    font-size: 27px;
+  }
+
+  .section {
+    padding: 35px 5%;
+  }
+
+  .card {
+    padding: 20px;
+  }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
