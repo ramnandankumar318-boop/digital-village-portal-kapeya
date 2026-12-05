@@ -446,11 +446,32 @@ const filteredDocs = snapshot.docs.filter((item) => {
           alert("स्थिति अपडेट नहीं हुई: " + error.message);
         }
       });
+const deleteButton = document.createElement("button");
+deleteButton.textContent = "Delete शिकायत";
 
-      card.append(title, details, message, currentStatus, statusButton);
-      container.appendChild(card);
-    });
+deleteButton.addEventListener("click", async () => {
+  const confirmDelete = confirm(
+    "क्या आप यह शिकायत हमेशा के लिए हटाना चाहते हैं?"
+  );
+
+  if (!confirmDelete) return;
+
+  try {
+    await deleteDoc(doc(db, "complaints", item.id));
+
+    await deleteDoc(doc(db, "complaintStatus", item.id));
+
+    alert("शिकायत सफलतापूर्वक Delete हो गई।");
+    loadComplaints();
+
   } catch (error) {
+    alert("शिकायत Delete नहीं हुई: " + error.message);
+  }
+});
+      card.append(title, details, message, currentStatus, statusButton, deleteButton);
+      
+    });
+  } catch (error) {card.
     console.error("Complaint loading error:", error);
     container.textContent = "शिकायतें लोड नहीं हो सकीं।";
   }
