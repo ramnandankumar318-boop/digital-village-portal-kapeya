@@ -74,6 +74,19 @@ snapshot.forEach((item) => {
 
       article.append(heading, paragraph);
 
+if (data.imageUrl && /^https?:\/\//i.test(data.imageUrl)) {
+  const image = document.createElement("img");
+  image.src = data.imageUrl;
+  image.alt = data.title || "खबर या नोटिस की फोटो";
+  image.loading = "lazy";
+  image.style.width = "100%";
+  image.style.maxWidth = "500px";
+  image.style.height = "auto";
+  image.style.borderRadius = "12px";
+  image.style.marginTop = "12px";
+  article.appendChild(image);
+}
+  
       if (name === "schemes" && data.link &&
           /^https?:\/\//i.test(data.link)) {
         const link = document.createElement("a");
@@ -179,15 +192,36 @@ async function publish(form, collectionName, titleId, messageId, extra = {}) {
   const title = $(titleId).value.trim();
   const message = $(messageId).value.trim();
 
+  const imageInputId =
+    collectionName === "news" ? "news-image" :
+    collectionName === "notices" ? "notice-image" : null;
+
+  const imageUrl = imageInputId
+    ? ($(imageInputId)?.value.trim() || "")
+    : "";
+
   if (!title || !message) {
     showMessage("कृपया जरूरी जानकारी भरें।");
     return;
+  }
+
+  if (imageUrl) {
+    try {
+      const parsedUrl = new URL(imageUrl);
+      if (!["http:", "https:"].includes(parsedUrl.protocol)) {
+        throw new Error("Invalid URL");
+      }
+    } catch {
+      showMessage("कृपया फोटो का सही URL डालें।");
+      return;
+    }
   }
 
   try {
     await addDoc(collection(db, collectionName), {
       title,
       message,
+      ...(imageInputId ? { imageUrl } : {}),
       ...extra,
       createdAt: serverTimestamp()
     });
@@ -199,6 +233,7 @@ async function publish(form, collectionName, titleId, messageId, extra = {}) {
     showMessage("प्रकाशित नहीं हुआ: " + error.message);
   }
 }
+
 
 // Online complaint form
 if (complaintForm) {
