@@ -469,9 +469,9 @@ deleteButton.addEventListener("click", async () => {
   }
 });
       card.append(title, details, message, currentStatus, statusButton, deleteButton);
-      
+      container.appendChild(card);
     });
-  } catch (error) {card.
+  } catch (error) {
     console.error("Complaint loading error:", error);
     container.textContent = "शिकायतें लोड नहीं हो सकीं।";
   }
