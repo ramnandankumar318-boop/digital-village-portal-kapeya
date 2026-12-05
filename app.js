@@ -36,6 +36,7 @@ const loginForm = $("login-form");
 const newsForm = $("news-form");
 const noticeForm = $("notice-form");
 const schemeForm = $("scheme-form");
+const galleryForm = $("gallery-form");
 const complaintForm = $("complaint-form");
 const logoutButton = $("logout-button");
 const dashboard = $("admin-dashboard");
@@ -179,6 +180,7 @@ function loadAll() {
   loadCollection("news", "public-news");
   loadCollection("notices", "public-notices");
   loadCollection("schemes", "public-schemes");
+  loadCollection("gallery", "public-gallery");
 }
 
 async function publish(form, collectionName, titleId, messageId, extra = {}) {
@@ -573,6 +575,47 @@ if (schemeForm) {
   });
 }
 
+if (galleryForm) {
+  galleryForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const user = auth.currentUser;
+    const title = $("gallery-title").value.trim();
+    const message = $("gallery-message").value.trim();
+    const imageUrl = $("gallery-image").value.trim();
+
+    if (!user || user.email !== ADMIN_EMAIL || !user.emailVerified) {
+      showMessage("केवल Verified Admin फोटो प्रकाशित कर सकता है।");
+      return;
+    }
+
+    if (!title || !message || !imageUrl) {
+      alert("कृपया सभी जानकारी और फोटो URL भरें।");
+      return;
+    }
+
+    if (!/^https?:\/\//i.test(imageUrl)) {
+      alert("कृपया सही फोटो URL डालें।");
+      return;
+    }
+
+    try {
+      await addDoc(collection(db, "gallery"), {
+        title,
+        message,
+        imageUrl,
+        createdAt: serverTimestamp()
+      });
+
+      galleryForm.reset();
+      alert("फोटो सफलतापूर्वक Gallery में प्रकाशित हुई!");
+      loadAll();
+    } catch (error) {
+      alert("फोटो प्रकाशित नहीं हुई: " + error.message);
+    }
+  });
+}
+
 if (logoutButton) {
   logoutButton.addEventListener("click", async () => {
     try {
@@ -591,7 +634,9 @@ onAuthStateChanged(auth, (user) => {
 
   if (loginForm) loginForm.hidden = currentAdmin;
   if (dashboard) dashboard.hidden = !currentAdmin;
-  if (currentAdmin) {
+  if (currentAdmin)
+  if (galleryForm) galleryForm.hidden = !currentAdmin;
+  {
     showMessage("आप Admin के रूप में Login हैं।");
     loadComplaints();
   }
