@@ -591,7 +591,6 @@ onAuthStateChanged(auth, (user) => {
 
   if (loginForm) loginForm.hidden = currentAdmin;
   if (dashboard) dashboard.hidden = !currentAdmin;
-
   if (currentAdmin) {
     showMessage("आप Admin के रूप में Login हैं।");
     loadComplaints();
