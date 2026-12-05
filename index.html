@@ -737,6 +737,33 @@
   </div>
 </section>
   
+<section id="gallery">
+  <h2>📸 गाँव की फोटो एवं वीडियो गैलरी</h2>
+  <p>कपैया गाँव की तस्वीरें और यादगार पल</p>
+
+  <div id="public-gallery">
+    गैलरी की तस्वीरें लोड हो रही हैं...
+  </div>
+
+  <form id="gallery-form" hidden>
+    <h3>नई फोटो जोड़ें</h3>
+
+    <label for="gallery-title">फोटो का शीर्षक</label>
+    <input id="gallery-title" type="text"
+      placeholder="फोटो का नाम" required>
+
+    <label for="gallery-message">फोटो का विवरण</label>
+    <textarea id="gallery-message"
+      placeholder="फोटो के बारे में जानकारी" required></textarea>
+
+    <label for="gallery-image">फोटो का URL</label>
+    <input id="gallery-image" type="url"
+      placeholder="https://example.com/photo.jpg" required>
+
+    <button type="submit">फोटो प्रकाशित करें</button>
+  </form>
+</section>
+  
 </main>
 
 <footer class="site-footer">
