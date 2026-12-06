@@ -774,3 +774,87 @@ button:focus-visible {
   }
 }
 
+/* Premium Mobile Responsive Improvements */
+
+/* Development, Jobs and Online Forms */
+.development-grid,
+.jobs-grid,
+.forms-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 20px 0;
+}
+
+.development-grid article,
+.jobs-grid article,
+.forms-grid article {
+  background: #ffffff;
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px solid #e3eaf1;
+  box-shadow: 0 4px 14px rgba(16, 43, 70, 0.07);
+}
+
+/* Gallery Form */
+#gallery #gallery-form {
+  margin-top: 24px;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 14px;
+  border: 1px solid #e3eaf1;
+}
+
+#gallery #gallery-form label {
+  display: block;
+  margin: 14px 0 6px;
+  font-weight: 600;
+}
+
+#gallery #gallery-form input,
+#gallery #gallery-form textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  margin-bottom: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  font-size: 16px;
+}
+
+#gallery #gallery-form textarea {
+  min-height: 100px;
+}
+
+/* Gallery Media */
+#gallery img,
+#gallery video {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  border-radius: 14px;
+  margin: 14px 0;
+}
+
+/* Mobile Screen */
+@media (max-width: 600px) {
+  .development-grid,
+  .jobs-grid,
+  .forms-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  #gallery #gallery-form {
+    padding: 14px;
+  }
+
+  #gallery #gallery-form button {
+    width: 100%;
+    padding: 12px;
+  }
+}
+
