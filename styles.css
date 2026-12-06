@@ -1014,3 +1014,27 @@ a {
     border-radius: 10px;
   }
 }
+/* KAPEYA VILLAGE HEADER LOGO */
+.brand-logo {
+  width: 85px;
+  height: 85px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #ffffff;
+  padding: 3px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  flex-shrink: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+@media (max-width: 600px) {
+  .brand-logo {
+    width: 62px;
+    height: 62px;
+  }
+}
