@@ -75,6 +75,18 @@ snapshot.forEach((item) => {
 
       article.append(heading, paragraph);
 
+if (data.videoUrl && /^https?:\/\//i.test(data.videoUrl)) {
+  const video = document.createElement("video");
+  video.src = data.videoUrl;
+  video.controls = true;
+  video.preload = "metadata";
+  video.style.width = "100%";
+  video.style.maxWidth = "600px";
+  video.style.borderRadius = "12px";
+  video.style.marginTop = "12px";
+  article.appendChild(video);
+}
+  
 if (data.imageUrl && /^https?:\/\//i.test(data.imageUrl)) {
   const image = document.createElement("img");
   image.src = data.imageUrl;
@@ -583,29 +595,35 @@ if (galleryForm) {
     const title = $("gallery-title").value.trim();
     const message = $("gallery-message").value.trim();
     const imageUrl = $("gallery-image").value.trim();
-
+    const videoUrl = $("gallery-video").value.trim();
     if (!user || user.email !== ADMIN_EMAIL || !user.emailVerified) {
       showMessage("केवल Verified Admin फोटो प्रकाशित कर सकता है।");
       return;
     }
 
-    if (!title || !message || !imageUrl) {
-      alert("कृपया सभी जानकारी और फोटो URL भरें।");
-      return;
-    }
+    if (!title || !message || (!imageUrl && !videoUrl)) {
+  alert("कृपया शीर्षक, विवरण और फोटो या वीडियो URL भरें।");
+  return;
+}
 
-    if (!/^https?:\/\//i.test(imageUrl)) {
-      alert("कृपया सही फोटो URL डालें।");
-      return;
-    }
+if (imageUrl && !/^https?:\/\//i.test(imageUrl)) {
+  alert("कृपया सही फोटो URL डालें।");
+  return;
+}
+
+if (videoUrl && !/^https?:\/\//i.test(videoUrl)) {
+  alert("कृपया सही वीडियो URL डालें।");
+  return;
+}
 
     try {
       await addDoc(collection(db, "gallery"), {
-        title,
-        message,
-        imageUrl,
-        createdAt: serverTimestamp()
-      });
+  title,
+  message,
+  imageUrl,
+  videoUrl,
+  createdAt: serverTimestamp()
+});
 
       galleryForm.reset();
       alert("फोटो सफलतापूर्वक Gallery में प्रकाशित हुई!");
