@@ -858,3 +858,159 @@ button:focus-visible {
   }
 }
 
+/* ==================================
+   KAPEYA - ULTRA PREMIUM DESIGN
+================================== */
+
+/* Premium Section Layout */
+section:not(.hero) {
+  scroll-margin-top: 25px;
+}
+
+#development,
+#jobs,
+#online-forms,
+#village-map,
+#gallery {
+  padding: 45px 7%;
+  background: #f3f7fb;
+}
+
+#development h2,
+#jobs h2,
+#online-forms h2,
+#village-map h2,
+#gallery h2 {
+  color: #102b46;
+  font-size: clamp(24px, 4vw, 32px);
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+#development > p,
+#jobs > p,
+#online-forms > p,
+#village-map > p,
+#gallery > p {
+  color: #64748b;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+/* Premium Service Cards */
+.development-grid article,
+.jobs-grid article,
+.forms-grid article {
+  position: relative;
+  background: linear-gradient(145deg, #ffffff, #f8fbff);
+  border: 1px solid #dce6f0;
+  border-radius: 16px;
+  padding: 23px;
+  box-shadow: 0 7px 22px rgba(16, 43, 70, 0.06);
+  transition: all .25s ease;
+}
+
+.development-grid article:hover,
+.jobs-grid article:hover,
+.forms-grid article:hover {
+  transform: translateY(-5px);
+  border-color: #d9a441;
+  box-shadow: 0 14px 28px rgba(16, 43, 70, 0.12);
+}
+
+.development-grid h3,
+.jobs-grid h3,
+.forms-grid h3 {
+  color: #102b46;
+  font-size: 18px;
+  margin-bottom: 9px;
+}
+
+.development-grid p,
+.jobs-grid p,
+.forms-grid p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Premium Links */
+.jobs-grid a,
+.forms-grid a,
+#village-map > a {
+  display: inline-block;
+  margin-top: 13px;
+  padding: 10px 15px;
+  background: #102b46;
+  color: #ffffff;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: all .2s ease;
+}
+
+.jobs-grid a:hover,
+.forms-grid a:hover,
+#village-map > a:hover {
+  background: #d9a441;
+  color: #091d32;
+}
+
+/* Premium Village Map */
+#village-map {
+  background: #ffffff;
+}
+
+#village-map .map-details {
+  max-width: 650px;
+  margin: 20px auto;
+  padding: 20px;
+  background: #f3f7fb;
+  border: 1px solid #e3eaf1;
+  border-radius: 14px;
+}
+
+#village-map iframe {
+  box-shadow: 0 8px 25px rgba(16, 43, 70, 0.12);
+}
+
+/* Premium Gallery */
+#gallery {
+  background: #ffffff;
+}
+
+#gallery #public-gallery article {
+  background: #f8fbff;
+  border: 1px solid #e3eaf1;
+  border-radius: 15px;
+  padding: 18px;
+  margin-bottom: 18px;
+  box-shadow: 0 5px 18px rgba(16, 43, 70, .06);
+}
+
+/* Mobile Touch Improvements */
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 600px) {
+  #development,
+  #jobs,
+  #online-forms,
+  #village-map,
+  #gallery {
+    padding: 35px 5%;
+  }
+
+  .development-grid article,
+  .jobs-grid article,
+  .forms-grid article {
+    padding: 19px;
+  }
+
+  #village-map iframe {
+    border-radius: 10px;
+  }
+}
