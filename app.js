@@ -650,18 +650,24 @@ onAuthStateChanged(auth, (user) => {
     user.email === ADMIN_EMAIL &&
     user.emailVerified;
 
-  if (loginForm) loginForm.hidden = currentAdmin;
-  if (dashboard) dashboard.hidden = !currentAdmin;
-  if (currentAdmin)
-  if (galleryForm) galleryForm.hidden = !currentAdmin;
-  {
+  if (loginForm) {
+    loginForm.hidden = currentAdmin;
+  }
+
+  if (dashboard) {
+    dashboard.hidden = !currentAdmin;
+  }
+
+  if (galleryForm) {
+    galleryForm.hidden = !currentAdmin;
+  }
+
+  if (currentAdmin) {
     showMessage("आप Admin के रूप में Login हैं।");
     loadComplaints();
   }
 
   loadAll();
 });
-
-loadAll();
 
 console.log("Digital Village Portal Complaint System Ready.");
